@@ -113,7 +113,10 @@ td.r,th.r{text-align:right}
 .lamps i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--lamp);box-shadow:0 0 8px var(--lamp),0 0 2px #fff inset;animation:lamp var(--lamp-speed) steps(1) infinite;opacity:.25}
 @keyframes lamp{0%,30%{opacity:1}31%,100%{opacity:.18}}
 body[data-t="6"] .lamps i{background:hsl(calc(var(--i)*30) 100% 60%);box-shadow:0 0 10px hsl(calc(var(--i)*30) 100% 60%)}
-.orbrow{display:flex;align-items:center;justify-content:center;gap:12px;height:62px;margin-top:10px;padding-top:8px;border-top:1px dashed #ffd34d33}
+.orbrow{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:max-content;z-index:44;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 22px calc(12px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:linear-gradient(#3a0d14f2,#12060af2);border:2px solid #ffd34d77;border-bottom:0;box-shadow:0 -6px 30px #000a,0 0 24px hsl(var(--t-hue) 90% 50% / .5)}
+.orbrow .orb{width:60px;height:60px}
+.orbrow .expect{min-width:0;white-space:nowrap}
+#draw{padding-bottom:110px}
 .orb{width:48px;height:48px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#fff,#e8e8e8 35%,#9a9a9a 80%);box-shadow:0 0 14px #fff8;transition:transform .2s}
 .orb.c1{background:radial-gradient(circle at 35% 30%,#dff4ff,#2a8cff 45%,#0a2f8a 90%);box-shadow:0 0 22px #2a8cff}
 .orb.c2{background:radial-gradient(circle at 35% 30%,#e6ffe6,#22c55e 45%,#0a5a26 90%);box-shadow:0 0 22px #22c55e}
@@ -164,7 +167,7 @@ body[data-t="6"] .lamps i{background:hsl(calc(var(--i)*30) 100% 60%);box-shadow:
 .money{text-align:center;min-width:180px}
 .money .cap{font-size:11px;color:var(--sub);letter-spacing:.2em}
 .money .v{font:clamp(26px,7vw,38px)/1.1 "Dela Gothic One";color:var(--gold);text-shadow:0 0 14px #ffb000;font-variant-numeric:tabular-nums}
-.skip{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:45;background:#000a;border:1px solid #ffffff44;color:#fff;border-radius:999px;padding:8px 18px;font-weight:900;font-size:13px}
+.skip{position:fixed;right:14px;top:calc(52px + env(safe-area-inset-top));z-index:45;background:#000a;border:1px solid #ffffff44;color:#fff;border-radius:999px;padding:8px 18px;font-weight:900;font-size:13px}
 #stage.shake{animation:shake .5s linear}
 #stage.bigshake{animation:shake .12s linear 8}
 @keyframes shake{10%{transform:translate(-8px,4px)}20%{transform:translate(7px,-6px)}30%{transform:translate(-6px,-3px)}40%{transform:translate(5px,6px)}50%{transform:translate(-4px,2px)}60%{transform:translate(3px,-4px)}80%{transform:translate(-2px,2px)}}
@@ -222,7 +225,7 @@ body[data-t="6"] .lamps i{background:hsl(calc(var(--i)*30) 100% 60%);box-shadow:
 #big.lose .t1{background:linear-gradient(#bbb,#666);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 0 #000);animation:loseIn 1s cubic-bezier(.5,0,.6,1.4) both}
 @keyframes loseIn{0%{transform:translateY(-60vh)}70%{transform:translateY(0) rotate(4deg)}100%{transform:rotate(-3deg)}}
 @keyframes bigIn{0%{transform:scale(3);opacity:0}}
-.pop{position:fixed;z-index:51;pointer-events:none;font:clamp(16px,4.5vw,24px)/1 "Dela Gothic One";color:#fff;text-shadow:0 2px 0 #000,0 0 12px #ff9f1c;animation:popUp 1.3s ease-out forwards;white-space:nowrap;transform:translateX(-50%)}
+.poptxt{position:fixed;z-index:51;pointer-events:none;font:clamp(16px,4.5vw,24px)/1 "Dela Gothic One";color:#fff;text-shadow:0 2px 0 #000,0 0 12px #ff9f1c;animation:popUp 1.3s ease-out forwards;white-space:nowrap;transform:translateX(-50%)}
 @keyframes popUp{0%{opacity:0;margin-top:10px}15%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-60px}}
 
 /* ===== 結果 ===== */
@@ -251,20 +254,22 @@ body[data-t="6"] .lamps i{background:hsl(calc(var(--i)*30) 100% 60%);box-shadow:
 #meme{position:fixed;inset:0;z-index:54;pointer-events:none;overflow:hidden}
 .cat{position:absolute;width:var(--cs,120px);height:calc(var(--cs,120px)*1.1)}
 .cat svg{width:100%;height:100%;overflow:visible;display:block}
+.cat img{width:100%;height:100%;display:block;object-fit:cover;border-radius:18px;border:4px solid #fff;box-shadow:0 8px 24px #000c,0 0 24px #ff2a8a88;background:#000}
+.gcredit{position:fixed;left:8px;bottom:4px;z-index:57;font-size:9px;color:#fff8;pointer-events:none}
 .cat.run{left:0;animation:catRun var(--dur,2s) linear forwards}
-.cat.run svg{animation:catBob .22s ease-in-out infinite alternate}
+.cat.run>*{animation:catBob .22s ease-in-out infinite alternate}
 @keyframes catRun{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
 .cat.runL{left:0;animation:catRunL var(--dur,2s) linear forwards}
-.cat.runL svg{animation:catBob .22s ease-in-out infinite alternate;transform:scaleX(-1)}
+.cat.runL>*{animation:catBob .22s ease-in-out infinite alternate;transform:scaleX(-1)}
 @keyframes catRunL{from{transform:translateX(130vw)}to{transform:translateX(-30vw)}}
 @keyframes catBob{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-22%) rotate(6deg)}}
-.cat.jump svg{animation:catJump .32s cubic-bezier(.3,0,.5,1) infinite alternate;transform-origin:50% 100%}
+.cat.jump>*{animation:catJump .32s cubic-bezier(.3,0,.5,1) infinite alternate;transform-origin:50% 100%}
 @keyframes catJump{0%{transform:translateY(0) scale(1.12,.86)}35%{transform:translateY(-8%) scale(.92,1.1)}100%{transform:translateY(-55%) scale(1,1)}}
 .cat.huh{animation:huhZoom 2.1s cubic-bezier(.2,1.2,.3,1) forwards}
 @keyframes huhZoom{0%{transform:translate(-50%,-50%) scale(.1) rotate(-20deg)}18%{transform:translate(-50%,-50%) scale(1) rotate(4deg)}30%{transform:translate(-50%,-50%) scale(1) rotate(0)}38%{transform:translate(-50%,-50%) scale(1.9)}85%{transform:translate(-50%,-50%) scale(1.95);opacity:1}100%{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
-.cat.scream svg{animation:scream .06s linear infinite}
+.cat.scream>*{animation:scream .06s linear infinite}
 @keyframes scream{0%{transform:translate(-3px,2px) scale(1.04)}50%{transform:translate(3px,-2px) scale(.98)}100%{transform:translate(-2px,-3px) scale(1.06)}}
-.cat.dance svg{animation:dance .4s ease-in-out infinite alternate;transform-origin:50% 100%}
+.cat.dance>*{animation:dance .4s ease-in-out infinite alternate;transform-origin:50% 100%}
 @keyframes dance{from{transform:rotate(-16deg) translateY(0)}to{transform:rotate(16deg) translateY(-14%)}}
 .cat.pop{animation:catPop .45s cubic-bezier(.2,1.8,.4,1) both}
 @keyframes catPop{from{transform:translateY(120%) scale(.3)}}
@@ -301,6 +306,7 @@ body[data-t="6"] .lamps i{background:hsl(calc(var(--i)*30) 100% 60%);box-shadow:
 <div id="cut"><div class="band"></div><div class="txt" id="cutTxt">リーチ</div></div>
 <div id="push"><div class="lbl" id="pushLbl">PUSH!!</div><button id="pushBtn" aria-label="PUSH">PUSH</button><div class="bar"><i></i></div></div>
 <div id="meme"></div>
+<div class="gcredit">猫GIF: Powered by GIPHY</div>
 <div id="god"><div class="back"></div><div class="pillar"></div><div class="wing l"></div><div class="wing r"></div><div class="halo"></div><div class="kami">神</div><div class="kt">神 降 臨</div></div>
 <div id="big"><div class="t1" id="bigT1"></div><div class="t2" id="bigT2"></div><div class="t3" id="bigT3"></div></div>
 
@@ -365,7 +371,6 @@ body[data-t="6"] .lamps i{background:hsl(calc(var(--i)*30) 100% 60%);box-shadow:
       <div class="lamps" id="lamps"></div>
       <div class="reels" id="reels"></div>
       <div class="status" id="status">抽せん準備中…</div>
-      <div class="orbrow"><div class="orb" id="orb"></div><div class="expect">期待度<div class="stars" id="stars">★☆☆☆☆</div></div></div>
     </div>
     <div class="ladder" id="ladder"></div>
     <div class="bottom">
@@ -373,6 +378,7 @@ body[data-t="6"] .lamps i{background:hsl(calc(var(--i)*30) 100% 60%);box-shadow:
       <div class="money"><div class="cap">このくじの当せん金</div><div class="v" id="moneyV">0円</div></div>
     </div>
   </div>
+  <div class="orbrow"><div class="orb" id="orb"></div><div class="expect">保留 期待度<div class="stars" id="stars">★☆☆☆☆</div></div></div>
   <button class="skip" id="skipBtn">スキップ ≫</button>
 </section>
 
@@ -654,7 +660,7 @@ const T = (ms) => skip ? Math.min(ms, 25) : ms;
 const sleep = (ms) => new Promise(r => setTimeout(r, T(ms)));
 function flash(kind=''){ const f = $('flash'); f.className = ''; void f.offsetWidth; f.className = 'go ' + kind; }
 function shake(big){ const s = $('stage'); s.classList.remove('shake','bigshake'); void s.offsetWidth; s.classList.add(big ? 'bigshake' : 'shake'); }
-function popText(text, el){ const [x,y] = elCenter(el); const d = document.createElement('div'); d.className = 'pop'; d.textContent = text; d.style.left = x+'px'; d.style.top = (y-40)+'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1400); }
+function popText(text, el){ const [x,y] = elCenter(el); const d = document.createElement('div'); d.className = 'poptxt'; d.textContent = text; d.style.left = x+'px'; d.style.top = (y-40)+'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1400); }
 function setTension(L){
   document.body.dataset.t = L;
   const hue = {'-1':0, 0:40, 1:40, 2:215, 3:140, 4:355, 5:45, 6:40}[L] ?? 40;
@@ -841,8 +847,25 @@ function catSVG(expr='happy', ci=0, glasses=false){
   <g stroke="${line}" stroke-width="1.6" stroke-linecap="round"><path d="M18 56 l-12 -2"/><path d="M18 60 l-12 2"/><path d="M82 56 l12 -2"/><path d="M82 60 l12 2"/></g>${gl}</svg>`;
 }
 const memeEl = () => $('meme');
-function addCat(expr, ci, cls, style, ms, glasses){
-  const d = document.createElement('div'); d.className = 'cat ' + cls; d.innerHTML = catSVG(expr, ci, glasses);
+// ネコミームGIF（GIPHY から直接読み込み。読めないときは自作の猫に差し替え）
+const GIFS = {
+  happy:['beorHuw3tM7tcAFB0v','3BMtVrNUsfFhpb7FUW','QaO94TsFEnZauKsboY'],
+  huh:['tyQXD4jlceiiPxQLeg','skDDwaCZHJBbZRTybO','A0ZjvZgJ6O75mdMrvs'],
+  scream:['7JCHcmnXk3QoI3CfEL','kg9t6wEQKV7u8','JMGUWA2xpruu5FYLHu'],
+  dance:['JsO5blv6kYursGvSEg','beorHuw3tM7tcAFB0v','3BMtVrNUsfFhpb7FUW'],
+};
+const gifUrl = (id) => `https://media.giphy.com/media/${id}/giphy.gif`;
+const GIF_OK = {};
+function preloadGifs(){ for (const k in GIFS) for (const id of GIFS[k]) if (!(id in GIF_OK)){ GIF_OK[id] = null; const im = new Image(); im.onload = () => GIF_OK[id] = true; im.onerror = () => GIF_OK[id] = false; im.src = gifUrl(id); } }
+function pickGif(kind, i){ const list = GIFS[kind] || []; const ok = list.filter(id => GIF_OK[id] !== false); return ok.length ? ok[(i ?? rnd(ok.length)) % ok.length] : null; }
+function addCat(expr, ci, cls, style, ms, glasses, kind){
+  const d = document.createElement('div'); d.className = 'cat ' + cls;
+  const id = pickGif(kind || expr, ci);
+  if (id){
+    const im = document.createElement('img'); im.alt = ''; im.src = gifUrl(id); im.decoding = 'async';
+    im.onerror = () => { GIF_OK[id] = false; d.innerHTML = catSVG(expr, ci, glasses); };
+    d.appendChild(im);
+  } else d.innerHTML = catSVG(expr, ci, glasses);
   Object.assign(d.style, style); memeEl().appendChild(d); setTimeout(() => d.remove(), ms); return d;
 }
 function addText(cls, text, style, ms){ const d = document.createElement('div'); d.className = cls; d.textContent = text; Object.assign(d.style, style || {}); memeEl().appendChild(d); setTimeout(() => d.remove(), ms); return d; }
@@ -891,8 +914,8 @@ function screamCat(){
 function catLine(ms){
   if (skip) return;
   const n = W_ < 600 ? 5 : 8, s = Math.min(W_/n*.95, 150);
-  for (let i=0;i<n;i++) addCat('happy', i, 'dance pop', {left:(i*(100/n) + 50/n)+'%', bottom:'1%', marginLeft:(-s/2)+'px', '--cs':s+'px', animationDelay:(i*.06)+'s'}, ms, true)
-    .querySelector('svg').style.animationDelay = (i%2 ? -.2 : 0)+'s';
+  for (let i=0;i<n;i++) addCat('happy', i, 'dance pop', {left:(i*(100/n) + 50/n)+'%', bottom:'1%', marginLeft:(-s/2)+'px', '--cs':s+'px', animationDelay:(i*.06)+'s'}, ms, true, 'dance')
+    .firstElementChild.style.animationDelay = (i%2 ? -.2 : 0)+'s';
 }
 // 神降臨
 async function godDescend(){
@@ -957,7 +980,7 @@ async function holdChange(target){
 
 let drawing = false;
 async function runDraw(res){
-  drawing = true; skip = false; $('skipBtn').style.display = '';
+  drawing = true; skip = false; $('skipBtn').style.display = ''; preloadGifs();
   show('draw'); ambient = 'none'; setTension(0);
   const W = res.W, B = res.best, finalId = tierOf(B.k, B.n, W);
   const rank = rankOf(finalId);
@@ -1247,6 +1270,7 @@ $('muteBtn').onclick = () => { audioInit(); A.on = !A.on; if (A.master) A.master
 renderMute();
 document.addEventListener('pointerdown', function first(){ audioInit(); if ($('title').classList.contains('on')) bgmSet(5); document.removeEventListener('pointerdown', first); });
 renderStats();
+preloadGifs();
 </script>
 </body>
 </html>
