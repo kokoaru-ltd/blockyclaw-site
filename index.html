@@ -3,138 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BLOCKYCLAW — ブラウザですぐ遊べるゲーム</title>
-<meta name="description" content="インストールなし、開いたらすぐ遊べるブラウザゲームの工房。魚さばき、深海ダイブ、FPS。">
-<meta property="og:title" content="BLOCKYCLAW">
-<meta property="og:description" content="Browser games you can play instantly. 開いたらすぐ遊べるブラウザゲーム。">
-<meta property="og:image" content="https://kokoaru-ltd.github.io/blockyclaw-site/thumbs/sabaki.jpg">
+<title>BLOCKYCLAW GAMES — 無料ブラウザゲーム</title>
+<meta name="description" content="登録なし・インストールなしで、開いたらすぐ遊べる無料ブラウザゲーム。年末くじシミュレーター、魚さばき、ドラレコ、深海ダイブ、FPS。スマホでもPCでも。">
+<meta property="og:title" content="BLOCKYCLAW GAMES — 無料ブラウザゲーム">
+<meta property="og:description" content="Free browser games, no install. 登録なし・インストールなしで遊べる無料ゲーム。">
+<meta property="og:image" content="https://kokoaru-ltd.github.io/blockyclaw-site/thumbs/nenmatsu-kuji.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0d0e">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0d0e;--card:#161618;--line:#28282c;--ink:#f3f0e8;--sub:#a29e95;--acc:#ffcf4a}
+:root{--bg:#0d0d0e;--bar:#121214;--card:#17171a;--line:#2a2a2f;--ink:#f3f0e8;--sub:#a29e95;--acc:#ffcf4a;--hot:#ff3b4e;--free:#33d17a}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans JP",system-ui,sans-serif;padding:0 16px;
-  background-image:radial-gradient(circle at 15% -10%,#3a2e0e55,transparent 45%),radial-gradient(circle at 100% 0%,#0e2a3a44,transparent 40%)}
-header,main,footer{max-width:1080px;margin:0 auto}
-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
-.brand img{width:38px;height:38px}
-.word{font:28px/1 "Archivo Black",system-ui,sans-serif;letter-spacing:.02em}
-.word i{color:var(--acc);font-style:normal}
-.lang{color:var(--sub);font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px}
-.hero{padding:42px 0 30px}
-.hero h1{font:900 clamp(30px,7vw,58px)/1.1 "Noto Sans JP",system-ui,sans-serif;letter-spacing:-.01em}
-.hero h1 em{font-style:normal;color:var(--acc)}
-.hero p{color:var(--sub);margin-top:12px;font-size:16px;max-width:560px}
-.feat{display:grid;grid-template-columns:1.3fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;margin-bottom:22px}
-.feat img{width:100%;height:100%;object-fit:cover;min-height:260px;display:block}
-.feat>div{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;justify-content:center}
-.feat h2{font-size:30px;line-height:1.15}
-@media (max-width:720px){.feat{grid-template-columns:1fr}.feat img{min-height:0;aspect-ratio:16/10}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.g{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
-.g:hover,.feat:hover{transform:translateY(-3px);border-color:#4a4a50}
-.feat{transition:transform .15s,border-color .15s}
-.g img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#222}
-.g>div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans JP",system-ui,sans-serif;
+  background-image:radial-gradient(circle at 12% 0%,#3a2e0e55,transparent 40%),radial-gradient(circle at 100% 10%,#0e2a3a44,transparent 38%)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* ===== ヘッダー（左上ロゴ） ===== */
+.site{position:sticky;top:0;z-index:20;background:#0d0d0ee6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.mark{position:relative;width:42px;height:42px;flex:none}
+.mark img{width:100%;height:100%;display:block;border-radius:11px;box-shadow:0 0 0 1px #ffcf4a44,0 4px 14px #ffcf4a22;transition:transform .2s}
+.brand:hover .mark img{transform:rotate(-6deg) scale(1.05)}
+.mark .free{position:absolute;right:-8px;bottom:-5px;background:var(--free);color:#06210f;font:10px/1 "Archivo Black",sans-serif;letter-spacing:.04em;padding:3px 4px 2px;border-radius:5px;border:2px solid var(--bg);transform:rotate(-8deg)}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wm .w1{font:22px/1 "Archivo Black",system-ui,sans-serif;letter-spacing:.01em}
+.wm .w1 i{color:var(--acc);font-style:normal}
+.wm .w2{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.08em;white-space:nowrap}
+.wm .w2 b{font:10px/1 "Archivo Black",sans-serif;letter-spacing:.14em;color:#141414;background:var(--acc);padding:2px 5px 1px;border-radius:3px}
+.search{flex:1;max-width:420px;margin-left:auto;position:relative}
+.search input{width:100%;background:#1c1c20;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px 8px 36px;font:inherit;font-size:14px;outline:none;transition:border-color .15s}
+.search input:focus{border-color:var(--acc)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--sub)}
+.lang{color:var(--sub);font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;flex:none}
+@media (max-width:640px){.site .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:8px}.search{order:3;flex-basis:100%;max-width:none}.lang{margin-left:auto}}
+
+/* ===== カテゴリ ===== */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:700 13px/1.2 "Noto Sans JP",sans-serif;cursor:pointer;transition:all .15s}
+.cats button:hover{border-color:#55555c}
+.cats button.on{background:var(--acc);border-color:var(--acc);color:#141414}
+.cats button span{opacity:.6;font-weight:400;margin-left:4px}
+
+/* ===== ヒーロー（ピックアップ） ===== */
+.strip{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--sub);font-size:13px;font-weight:700;padding:14px 0 18px}
+.strip b{color:var(--free)}
+.pick{position:relative;display:grid;grid-template-columns:1.35fr 1fr;border-radius:20px;overflow:hidden;text-decoration:none;background:linear-gradient(120deg,#2a0b10,#160608);border:1px solid #ffcf4a55;box-shadow:0 20px 60px #0008;transition:transform .2s,box-shadow .2s}
+.pick:hover{transform:translateY(-3px);box-shadow:0 24px 70px #ff3b4e33}
+.pick .img{position:relative;overflow:hidden;min-height:280px}
+.pick img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.pick:hover img{transform:scale(1.04)}
+.pick .body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.ribbon{position:absolute;left:16px;top:16px;z-index:2;background:var(--hot);color:#fff;font:900 12px/1 "Noto Sans JP";letter-spacing:.12em;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px #ff3b4e66;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.pick h2{font-size:clamp(26px,4vw,36px);line-height:1.15}
+@media (max-width:760px){.pick{grid-template-columns:1fr}.pick .img{min-height:0;aspect-ratio:16/10}}
+
+/* ===== グリッド ===== */
+.sec{display:flex;align-items:baseline;gap:10px;margin:40px 0 14px}
+.sec h3{font-size:20px}
+.sec small{color:var(--sub);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}
+.g:hover{transform:translateY(-4px);border-color:#55555c;box-shadow:0 14px 30px #0008}
+.g .img{position:relative;overflow:hidden;aspect-ratio:16/10;background:#222}
+.g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.g:hover img{transform:scale(1.06)}
+.g .img::after{content:"▶  無料でプレイ";position:absolute;inset:0;display:grid;place-items:center;background:#000a;color:#fff;font:900 15px/1 "Noto Sans JP";opacity:0;transition:opacity .2s}
+html[lang=en] .g .img::after{content:"▶  Play free"}
+.g:hover .img::after{opacity:1}
+.badge{position:absolute;left:10px;top:10px;z-index:1;display:flex;gap:5px}
+.badge span{font:900 10px/1 "Noto Sans JP";letter-spacing:.08em;padding:4px 7px;border-radius:5px;background:var(--free);color:#06210f}
+.badge .n{background:var(--hot);color:#fff}
+.g>div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 h2 small{display:block;font-size:12px;color:var(--sub);font-weight:400;letter-spacing:.1em;margin-bottom:2px}
-.g h2{font-size:20px;line-height:1.3}
-.d{color:#d8d4ca;font-size:14px;flex:1}
+.g h2{font-size:18px;line-height:1.3}
+.d{color:#d8d4ca;font-size:13.5px;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--sub)}
 .tags .new{border-color:var(--acc);color:var(--acc)}
 .play{margin-top:6px;align-self:flex-start;background:var(--acc);color:#141414;font-weight:900;border-radius:10px;padding:8px 20px;font-size:15px}
-footer{color:var(--sub);font-size:12px;padding:36px 0 48px;border-top:1px solid var(--line);margin-top:56px;display:flex;gap:16px;align-items:flex-start}
+.pick .play{background:linear-gradient(#ffe680,#ffb000);font-size:17px;padding:10px 26px;box-shadow:0 4px 0 #8a4b00}
+.g.pick{display:grid}
+.g.pick h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15}
+.g.pick .body{padding:26px 28px 28px;justify-content:center;gap:12px}
+.g.pick .d{flex:none;font-size:15px}
+.pick .img{aspect-ratio:auto}
+@media (max-width:760px){.g.pick{grid-template-columns:1fr}.pick .img{aspect-ratio:16/10}}
+.empty{display:none;color:var(--sub);padding:30px 0;text-align:center}
+.g.hide{display:none}
+
+/* ===== 特長 ===== */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:44px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.why b{display:block;font-size:15px}
+.why p{color:var(--sub);font-size:13px}
+footer{color:var(--sub);font-size:12px;padding:36px 0 48px;border-top:1px solid var(--line);margin-top:48px}
+footer .wrap{display:flex;gap:16px;align-items:flex-start}
 footer img{width:28px;height:28px;opacity:.8}
 footer a{color:var(--ink)}
 </style>
 </head>
 <body>
-<header>
-  <nav><a class="brand" href="./"><img src="logo.svg" alt=""><span class="word">BLOCKY<i>CLAW</i></span></a><a class="lang" id="lang" href="#">English</a></nav>
-  <section class="hero">
-    <h1 data-ja="開いたら、<em>すぐ遊べる</em>。" data-en="Open it. <em>Play it.</em>">開いたら、<em>すぐ遊べる</em>。</h1>
-    <p data-ja="インストールなし。スマホでも PC でも、ブラウザだけで動くゲームを作っています。" data-en="No install. Small games that run right in your browser, on phone or PC.">インストールなし。スマホでも PC でも、ブラウザだけで動くゲームを作っています。</p>
-  </section>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="BLOCKYCLAW GAMES トップ">
+      <span class="mark"><img src="logo.svg" alt=""><span class="free">FREE</span></span>
+      <span class="wm"><span class="w1">BLOCKY<i>CLAW</i></span><span class="w2"><b>GAMES</b><span data-ja="無料ブラウザゲーム" data-en="Free browser games">無料ブラウザゲーム</span></span></span>
+    </a>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="ゲームをさがす" data-ph-en="Search games" autocomplete="off"></label>
+    <a class="lang" id="lang" href="#">English</a>
+  </div>
 </header>
-<main>
-  <a class="feat" href="sabaki/">
-    <img src="thumbs/sabaki.jpg" alt="">
-    <div>
-      <h2><small data-ja="魚さばき" data-en="FISH FILLETING">魚さばき</small>一尾入魂 SABAKI</h2>
-      <p class="d" data-ja="指で鱗を取り、頭を落とし、三枚におろして刺身を引く。最後は盛り付けて親方の鑑定。鯵・鯖・真鯛・金目鯛・鰤・鰹の6種。" data-en="Scale it, behead it, fillet it and slice sashimi with your finger. Plate it and face the master's verdict. Six fish.">指で鱗を取り、頭を落とし、三枚におろして刺身を引く。最後は盛り付けて親方の鑑定。鯵・鯖・真鯛・金目鯛・鰤・鰹の6種。</p>
-      <div class="tags"><span class="new">NEW</span><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span data-ja="日本語 / English" data-en="English / 日本語">日本語 / English</span></div>
-      <span class="play" data-ja="さばく" data-en="Play">さばく</span>
+
+<main class="wrap">
+  <nav class="cats" id="cats" aria-label="カテゴリ">
+    <button class="on" data-c="all" data-ja="すべて" data-en="All">すべて</button>
+    <button data-c="new" data-ja="新作" data-en="New">新作</button>
+    <button data-c="sim" data-ja="シミュレーション" data-en="Simulation">シミュレーション</button>
+    <button data-c="action" data-ja="アクション" data-en="Action">アクション</button>
+    <button data-c="party" data-ja="おもしろ・パーティー" data-en="Party &amp; Funny">おもしろ・パーティー</button>
+    <button data-c="puzzle" data-ja="パズル・ひらめき" data-en="Puzzle">パズル・ひらめき</button>
+    <button data-c="3d" data-ja="3D" data-en="3D">3D</button>
+    <button data-c="mobile" data-ja="スマホで遊べる" data-en="Mobile">スマホで遊べる</button>
+  </nav>
+  <div class="strip">
+    <span data-ja="🎮 全<b id='cnt'>11</b>本 すべて<b>無料</b>" data-en="🎮 <b id='cnt'>11</b> games, all <b>free</b>">🎮 全<b id="cnt">11</b>本 すべて<b>無料</b></span>
+    <span data-ja="📝 登録なし" data-en="📝 No sign-up">📝 登録なし</span>
+    <span data-ja="⚡ インストールなし" data-en="⚡ No install">⚡ インストールなし</span>
+    <span data-ja="📱 スマホ・PC" data-en="📱 Phone &amp; PC">📱 スマホ・PC</span>
+  </div>
+
+  <a class="pick g" href="nenmatsu-kuji/" data-c="new sim party mobile" data-k="年末ギガくじ 宝くじ くじ 年末 パチンコ lottery">
+    <span class="ribbon" data-ja="新作ピックアップ" data-en="NEW PICK">新作ピックアップ</span>
+    <span class="img"><img src="thumbs/nenmatsu-kuji.jpg" alt="年末ギガくじ"></span>
+    <div class="body">
+      <h2><small data-ja="年末くじシミュレーター" data-en="YEAR-END LOTTERY SIMULATOR">年末くじシミュレーター</small>年末ギガくじ</h2>
+      <p class="d" data-ja="くじを買って、抽せん会をパチンコ級の演出で見届ける。保留変化、リーチ、PUSHボタン、金と虹。1等7億円が出るまで買い続けたら、いくらかかる？" data-en="Buy tickets and watch the draw with full pachinko-style hype: color-shifting orbs, reach cut-ins, a PUSH button, gold and rainbow. How much would it cost to hit the ¥700M jackpot? Japanese only.">くじを買って、抽せん会をパチンコ級の演出で見届ける。保留変化、リーチ、PUSHボタン、金と虹。1等7億円が出るまで買い続けたら、いくらかかる？</p>
+      <div class="tags"><span class="new">NEW</span><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span data-ja="🔊音あり" data-en="🔊 Sound">🔊音あり</span><span>日本語</span></div>
+      <span class="play" data-ja="くじを買う" data-en="Play">くじを買う</span>
     </div>
   </a>
-  <div class="grid">
-    <a class="g" href="spell-arena/">
-      <img src="thumbs/spell-arena.svg" alt="SPELL ARENA 魔法闘技場" loading="lazy">
+
+  <div class="sec"><h3 data-ja="すべてのゲーム" data-en="All games" id="secTitle">すべてのゲーム</h3><small data-ja="クリックですぐ遊べます" data-en="Click to play instantly">クリックですぐ遊べます</small></div>
+  <div class="grid" id="grid">
+    <a class="g" href="sabaki/" data-c="sim mobile" data-k="一尾入魂 SABAKI 魚 さばき 料理 fish">
+      <span class="img"><span class="badge"><span data-ja="無料" data-en="FREE">無料</span></span><img src="thumbs/sabaki.jpg" alt="" loading="lazy"></span>
+      <div>
+        <h2><small data-ja="魚さばき" data-en="FISH FILLETING">魚さばき</small>一尾入魂 SABAKI</h2>
+        <p class="d" data-ja="指で鱗を取り、頭を落とし、三枚におろして刺身を引く。最後は盛り付けて親方の鑑定。鯵・鯖・真鯛・金目鯛・鰤・鰹の6種。" data-en="Scale it, behead it, fillet it and slice sashimi with your finger. Plate it and face the master's verdict. Six fish.">指で鱗を取り、頭を落とし、三枚におろして刺身を引く。最後は盛り付けて親方の鑑定。鯵・鯖・真鯛・金目鯛・鰤・鰹の6種。</p>
+        <div class="tags"><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span data-ja="日本語 / English" data-en="English / 日本語">日本語 / English</span></div>
+        <span class="play" data-ja="さばく" data-en="Play">さばく</span>
+      </div>
+    </a>
+    <a class="g" href="spell-arena/" data-c="new action 3d" data-k="SPELL ARENA 魔法 アリーナ magic">
+      <span class="img"><span class="badge"><span class="n">NEW</span><span data-ja="無料" data-en="FREE">無料</span></span><img src="thumbs/spell-arena.svg" alt="SPELL ARENA 魔法闘技場" loading="lazy"></span>
       <div>
         <h2><small data-ja="魔法アリーナ" data-en="MAGIC DUEL ARENA">魔法アリーナ</small>SPELL ARENA</h2>
         <p class="d" data-ja="魔法を言葉や線で生成して、3D闘技場で撃ち合う。自作魔法を鍛冶場で試し、相手を倒せ。" data-en="Forge spells from words or gestures, then duel in a 3D arena. Test your custom magic in the live spell forge.">魔法を言葉や線で生成して、3D闘技場で撃ち合う。自作魔法を鍛冶場で試し、相手を倒せ。</p>
-        <div class="tags"><span class="new">NEW</span><span>PC</span><span>Three.js</span><span>WebGL2</span></div>
+        <div class="tags"><span>PC</span><span>Three.js</span><span>WebGL2</span></div>
         <span class="play" data-ja="魔法を試す" data-en="Play">魔法を試す</span>
       </div>
     </a>
-    <a class="g" href="ikisugi-dorareko/">
-      <img src="thumbs/ikisugi-dorareko.jpg" alt="ドラレコ視点で街を走るドライブゲーム" loading="lazy">
+    <a class="g" href="ikisugi-dorareko/" data-c="new action 3d mobile" data-k="イキスギドラレコ ドラレコ ドライブ 車 driving">
+      <span class="img"><span class="badge"><span class="n">NEW</span><span data-ja="無料" data-en="FREE">無料</span></span><img src="thumbs/ikisugi-dorareko.jpg" alt="ドラレコ視点で街を走るドライブゲーム" loading="lazy"></span>
       <div>
         <h2><small data-ja="3Dドライブ" data-en="DASHCAM DRIVING">3Dドライブ</small>イキスギドラレコ</h2>
         <p class="d" data-ja="左右のカーブを読み、車と通行人をかわして60秒。人・車・ガードレールに当たれば終了。水着の人物モデルと14種類のセリフ音声。" data-en="Read the bends and avoid cars, pedestrians and roadside barriers for 60 seconds. Textured swimsuit characters and 14 Japanese meme voices. Japanese only.">左右のカーブを読み、車と通行人をかわして60秒。人・車・ガードレールに当たれば終了。水着の人物モデルと14種類のセリフ音声。</p>
-        <div class="tags"><span class="new">NEW</span><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span>3D</span><span data-ja="🔊音あり" data-en="🔊 Sound">🔊音あり</span></div>
+        <div class="tags"><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span>3D</span><span data-ja="🔊音あり" data-en="🔊 Sound">🔊音あり</span></div>
         <span class="play" data-ja="爆走する" data-en="Play">爆走する</span>
       </div>
     </a>
-    <a class="g" href="goukaku/">
-      <img src="thumbs/goukaku.jpg" alt="" loading="lazy">
+    <a class="g" href="goukaku/" data-c="puzzle party mobile" data-k="合格発表 早押し 番号 受験 exam">
+      <span class="img"><span class="badge"><span data-ja="無料" data-en="FREE">無料</span></span><img src="thumbs/goukaku.jpg" alt="" loading="lazy"></span>
       <div>
         <h2><small data-ja="番号さがし" data-en="FIND YOUR NUMBER">番号さがし</small>合格発表 早押し</h2>
         <p class="d" data-ja="合格発表の掲示板から、自分の受験番号を最速でタップ。当たるたびにそっくりな番号が増え、連続正解で太鼓とエアホーンが鳴りやまない。たまに本当に「ない」。" data-en="Find your exam number on the results board, fast. Every hit adds more look-alike numbers, and streaks set off drums and air horns. Sometimes it really isn't there. Japanese only.">合格発表の掲示板から、自分の受験番号を最速でタップ。当たるたびにそっくりな番号が増え、連続正解で太鼓とエアホーンが鳴りやまない。たまに本当に「ない」。</p>
-        <div class="tags"><span class="new">NEW</span><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span data-ja="🔊音あり" data-en="🔊 Sound">🔊音あり</span><span>日本語</span></div>
+        <div class="tags"><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span data-ja="🔊音あり" data-en="🔊 Sound">🔊音あり</span><span>日本語</span></div>
         <span class="play" data-ja="見にいく" data-en="Play">見にいく</span>
       </div>
     </a>
-    <a class="g" href="nannopose/">
-      <img src="thumbs/nannopose.jpg" alt="" loading="lazy">
+    <a class="g" href="nannopose/" data-c="party mobile" data-k="物ボケ人形 ボケ お笑い 人形 comedy">
+      <span class="img"><span class="badge"><span data-ja="無料" data-en="FREE">無料</span></span><img src="thumbs/nannopose.jpg" alt="" loading="lazy"></span>
       <div>
         <h2><small data-ja="物ボケ" data-en="PROP COMEDY">物ボケ</small>物ボケ人形</h2>
         <p class="d" data-ja="お題「ギターを弾け」、道具は「ほうき・魚・タイヤ」。ふつうはほうき、でも魚で弾く。似合わない道具ほど「何でそっち！」。リンクで友達にツッコんでもらう。" data-en="Prompt: play the guitar. Props: broom, fish, tire. The broom is the obvious pick, so play the fish. Send the link and your friends write the comeback. Japanese only.">お題「ギターを弾け」、道具は「ほうき・魚・タイヤ」。ふつうはほうき、でも魚で弾く。似合わない道具ほど「何でそっち！」。リンクで友達にツッコんでもらう。</p>
-        <div class="tags"><span class="new">NEW</span><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span data-ja="友達がツッコむ" data-en="Friends reply">友達がツッコむ</span><span>日本語</span></div>
+        <div class="tags"><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span data-ja="友達がツッコむ" data-en="Friends reply">友達がツッコむ</span><span>日本語</span></div>
         <span class="play" data-ja="ボケる" data-en="Play">ボケる</span>
       </div>
     </a>
-    <a class="g" href="blind-pour/">
-      <img src="thumbs/blind-pour.jpg" alt="" loading="lazy">
+    <a class="g" href="blind-pour/" data-c="party puzzle mobile" data-k="ふちまで注げ 目隠し 注ぐ 音 pour">
+      <span class="img"><span class="badge"><span data-ja="無料" data-en="FREE">無料</span></span><img src="thumbs/blind-pour.jpg" alt="" loading="lazy"></span>
       <div>
         <h2><small data-ja="目隠し注ぎ" data-en="BLIND POURING">目隠し注ぎ</small>ふちまで注げ</h2>
         <p class="d" data-ja="押している間は目隠し。トクトクという音だけを頼りに、グラスのふちぎりぎりまで注ぐ。結果はXでシェア。" data-en="You're blindfolded while you pour. Listen to the glugs and stop right at the brim. Share your result on X. Japanese only.">押している間は目隠し。トクトクという音だけを頼りに、グラスのふちぎりぎりまで注ぐ。結果はXでシェア。</p>
-        <div class="tags"><span class="new">NEW</span><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span data-ja="🎧推奨" data-en="🎧 Headphones">🎧推奨</span><span>日本語</span></div>
+        <div class="tags"><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span data-ja="🎧推奨" data-en="🎧 Headphones">🎧推奨</span><span>日本語</span></div>
         <span class="play" data-ja="注ぐ" data-en="Play">注ぐ</span>
       </div>
     </a>
-    <a class="g" href="doku-usagi/">
-      <img src="thumbs/doku-usagi.jpg" alt="" loading="lazy">
+    <a class="g" href="doku-usagi/" data-c="party mobile" data-k="毒うさぎ 命名 名前 うさぎ rabbit">
+      <span class="img"><span class="badge"><span data-ja="無料" data-en="FREE">無料</span></span><img src="thumbs/doku-usagi.jpg" alt="" loading="lazy"></span>
       <div>
         <h2><small data-ja="命名" data-en="NAMING">命名</small>毒うさぎ命名ゲーム</h2>
         <p class="d" data-ja="名前のない毒うさぎに名前をつける。気に入るかはなつき度しだい。決めた名前の音に合わせて踊りだす。" data-en="Name the nameless poison bunny. It tells you how much it likes each name, then dances to the sounds of the one you pick. Japanese only.">名前のない毒うさぎに名前をつける。気に入るかはなつき度しだい。決めた名前の音に合わせて踊りだす。</p>
-        <div class="tags"><span class="new">NEW</span><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span>日本語</span></div>
+        <div class="tags"><span data-ja="スマホ" data-en="Mobile">スマホ</span><span>PC</span><span>日本語</span></div>
         <span class="play" data-ja="名づける" data-en="Play">名づける</span>
       </div>
     </a>
-    <a class="g" href="chroma-isles/">
-      <img src="thumbs/chroma-isles.png" alt="" loading="lazy">
+    <a class="g" href="chroma-isles/" data-c="puzzle 3d" data-k="CHROMA ISLES 油絵 天空 探索 island">
+      <span class="img"><span class="badge"><span data-ja="無料" data-en="FREE">無料</span></span><img src="thumbs/chroma-isles.png" alt="" loading="lazy"></span>
       <div>
         <h2><small data-ja="油絵の天空探索" data-en="OIL-PAINTED SKY ADVENTURE">油絵の天空探索</small>CHROMA ISLES</h2>
         <p class="d" data-ja="5つの油絵の島を巡り、光紋の門を越えて空の果てへ。区画とギミックがシード固定で生成される3D探索ゲーム。" data-en="Explore five oil-painted islands, then cross seeded puzzle gates into the horizon. A 3D browser adventure with generated rooms and glyph challenges.">5つの油絵の島を巡り、光紋の門を越えて空の果てへ。区画とギミックがシード固定で生成される3D探索ゲーム。</p>
-        <div class="tags"><span class="new">NEW</span><span>PC</span><span>Three.js</span><span>WebGL2</span></div>
+        <div class="tags"><span>PC</span><span>Three.js</span><span>WebGL2</span></div>
         <span class="play" data-ja="空へ進む" data-en="Play">空へ進む</span>
       </div>
     </a>
-    <a class="g" href="hadal-blue/">
-      <img src="thumbs/hadal-blue.jpg" alt="" loading="lazy">
+    <a class="g" href="hadal-blue/" data-c="sim 3d" data-k="HADAL BLUE 深海 ダイブ 海 deep sea">
+      <span class="img"><span class="badge"><span data-ja="無料" data-en="FREE">無料</span></span><img src="thumbs/hadal-blue.jpg" alt="" loading="lazy"></span>
       <div>
         <h2><small data-ja="深海ダイブ" data-en="DEEP-SEA DIVE">深海ダイブ</small>HADAL BLUE</h2>
         <p class="d" data-ja="ダイバーになって深海の海溝へ。ライトに浮かぶ深海魚、沈んだ潜水艦と貨物船。" data-en="Dive into a deep-sea trench. Deep-sea fish in your torchlight, a sunken submarine and a broken freighter.">ダイバーになって深海の海溝へ。ライトに浮かぶ深海魚、沈んだ潜水艦と貨物船。</p>
@@ -142,8 +233,8 @@ footer a{color:var(--ink)}
         <span class="play" data-ja="潜る" data-en="Dive">潜る</span>
       </div>
     </a>
-    <a class="g" href="void-shift/">
-      <img src="thumbs/void-shift.jpg" alt="" loading="lazy">
+    <a class="g" href="void-shift/" data-c="action 3d" data-k="VOID SHIFT FPS シューティング 銃 shooter">
+      <span class="img"><span class="badge"><span data-ja="無料" data-en="FREE">無料</span></span><img src="thumbs/void-shift.jpg" alt="" loading="lazy"></span>
       <div>
         <h2><small>FPS</small>VOID SHIFT</h2>
         <p class="d" data-ja="夜の地下駐車場でボットと撃ち合う。拳銃・ライフル・ショットガン。" data-en="Fight bots in an underground car park at night. Pistol, rifle, shotgun.">夜の地下駐車場でボットと撃ち合う。拳銃・ライフル・ショットガン。</p>
@@ -152,12 +243,21 @@ footer a{color:var(--ink)}
       </div>
     </a>
   </div>
+  <p class="empty" id="empty" data-ja="見つかりませんでした。ほかのことばで探してみてください。" data-en="No games found. Try another word.">見つかりませんでした。ほかのことばで探してみてください。</p>
+
+  <section class="why">
+    <div><b data-ja="🆓 ずっと無料" data-en="🆓 Always free">🆓 ずっと無料</b><p data-ja="課金なし。全部のゲームを最後まで遊べます。" data-en="No payments. Every game, start to finish.">課金なし。全部のゲームを最後まで遊べます。</p></div>
+    <div><b data-ja="⚡ 開いたらすぐ" data-en="⚡ Instant play">⚡ 開いたらすぐ</b><p data-ja="登録もインストールもいりません。リンクを開くだけ。" data-en="No sign-up, no install. Just open the link.">登録もインストールもいりません。リンクを開くだけ。</p></div>
+    <div><b data-ja="📱 スマホでもPCでも" data-en="📱 Phone or PC">📱 スマホでもPCでも</b><p data-ja="ブラウザで動きます。3D作品はPC推奨のものがあります。" data-en="Runs in your browser. Some 3D titles work best on PC.">ブラウザで動きます。3D作品はPC推奨のものがあります。</p></div>
+  </section>
 </main>
 <footer>
-  <img src="logo.svg" alt="">
-  <div>
-    <p>© BLOCKYCLAW</p>
-    <p data-ja="魚・料理の写真は AI で作成したもので、実在の個体ではありません。HADAL BLUE は Abyssal Garden（Noniv、MIT）をもとにしています。" data-en="Fish and food photos are AI-generated, not real fish. HADAL BLUE is based on Abyssal Garden by Noniv (MIT).">魚・料理の写真は AI で作成したもので、実在の個体ではありません。HADAL BLUE は Abyssal Garden（Noniv、MIT）をもとにしています。</p>
+  <div class="wrap">
+    <img src="logo.svg" alt="">
+    <div>
+      <p>© BLOCKYCLAW GAMES</p>
+      <p data-ja="魚・料理の写真は AI で作成したもので、実在の個体ではありません。年末ギガくじは架空のくじで、実在の宝くじとは関係ありません。HADAL BLUE は Abyssal Garden（Noniv、MIT）をもとにしています。" data-en="Fish and food photos are AI-generated, not real fish. Nenmatsu Giga Kuji is a fictional lottery, not affiliated with any real lottery. HADAL BLUE is based on Abyssal Garden by Noniv (MIT).">魚・料理の写真は AI で作成したもので、実在の個体ではありません。年末ギガくじは架空のくじで、実在の宝くじとは関係ありません。HADAL BLUE は Abyssal Garden（Noniv、MIT）をもとにしています。</p>
+    </div>
   </div>
 </footer>
 <script>
@@ -165,9 +265,42 @@ footer a{color:var(--ink)}
 (() => {
   const q = new URLSearchParams(location.search).get('lang'), L = q || (/^ja/i.test(navigator.language) ? 'ja' : 'en');
   document.documentElement.lang = L;
-  if (L === 'en') { document.querySelectorAll('[data-en]').forEach((e) => (e.innerHTML = e.dataset.en)); document.title = 'BLOCKYCLAW — Browser games you can play instantly'; }
+  if (L === 'en') {
+    document.querySelectorAll('[data-en]').forEach((e) => (e.innerHTML = e.dataset.en));
+    document.title = 'BLOCKYCLAW GAMES — Free browser games';
+    const qi = document.getElementById('q'); qi.placeholder = qi.dataset.phEn;
+  }
   const sw = document.getElementById('lang'); sw.textContent = L === 'ja' ? 'English' : '日本語'; sw.href = `?lang=${L === 'ja' ? 'en' : 'ja'}`;
   document.querySelectorAll('a[href$="/"]').forEach((a) => { if (a.getAttribute('href') !== './' && a.getAttribute('href').endsWith('/')) a.href = `${a.getAttribute('href')}?lang=${L}`; });
+
+  // カテゴリ・検索
+  const games = [...document.querySelectorAll('a.g')];
+  document.getElementById('cnt').textContent = games.length;
+  const cats = document.getElementById('cats');
+  cats.querySelectorAll('button').forEach((b) => {
+    const c = b.dataset.c, n = c === 'all' ? games.length : games.filter((g) => g.dataset.c.split(' ').includes(c)).length;
+    b.insertAdjacentHTML('beforeend', `<span>${n}</span>`);
+  });
+  let cat = 'all';
+  const qi = document.getElementById('q');
+  const apply = () => {
+    const words = qi.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const g of games) {
+      const hay = (g.dataset.k + ' ' + g.textContent).toLowerCase();
+      const ok = (cat === 'all' || g.dataset.c.split(' ').includes(cat)) && words.every((w) => hay.includes(w));
+      g.classList.toggle('hide', !ok); if (ok) shown++;
+    }
+    document.getElementById('empty').style.display = shown ? 'none' : 'block';
+  };
+  cats.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    cat = b.dataset.c; cats.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    const label = b.firstChild.textContent;
+    document.getElementById('secTitle').textContent = cat === 'all' ? (L === 'ja' ? 'すべてのゲーム' : 'All games') : (L === 'ja' ? `${label}のゲーム` : `${label} games`);
+    apply();
+  });
+  qi.addEventListener('input', apply);
 })();
 </script>
 </body>
